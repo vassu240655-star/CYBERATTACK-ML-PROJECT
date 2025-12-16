@@ -1,0 +1,278 @@
+Project Objectives:
+The aim of the course project is to ensure students are comfortable enough to develop an end-toend machine learning pipeline to answer a given problem or use case.
+The project is a group project. Since this is a mixed course (DA/DS/DE), students are encouraged
+to form mixed groups to benefit from the competences of their teammates when working on
+different components of the pipeline. An example of an ideal group is a group of 3 members
+consisting of: 1 Data Analyst, 1 Data Scientist and 1 Data Engineer. Group diversity is highly
+encouraged.
+Project Summary:
+The dataset includes 25 metrics and 40,000 rows of data of cybersecurity attacks. The data is raw,
+imperfect, and has not been cleaned or pre-processed.
+Below is the available information regarding the dataset attributes:
+1) Timestamp
+2) Source IP Address
+3) Destination IP Address
+4) Source Port
+5) Destination Port
+6) Protocol
+7) Packet Length
+8) Packet Type
+9) Traffic Type
+10) Payload Data
+11) Malware Indicators
+12) Anomaly Scores
+13) Alerts/Warnings
+14) Attack Type
+15) Attack Signature
+16) Action Taken
+17) Severity Level
+18) User Information
+19) Device Information
+20) Network Segment
+21) Geo-location Data
+22) Proxy Information
+23) Firewall Logs
+24)IDS/IPS Alerts
+25)Log Source
+
+================================================================================
+EXPLORATORY DATA ANALYSIS (EDA) POINTS
+================================================================================
+
+1. DATA OVERVIEW & QUALITY
+   - Dataset shape, dimensions, and basic statistics
+   - Data types for each attribute (numeric, categorical, datetime, text)
+   - Missing values analysis (count, percentage per column)
+   - Duplicate records identification
+   - Data completeness assessment
+
+2. TEMPORAL ANALYSIS (Timestamp - Attribute 1)
+   - Date range and time span coverage
+   - Distribution of attacks by year, month, day, hour, day of week
+   - Temporal patterns and trends
+   - Peak attack times identification
+   - Time-based feature extraction (hour, day_of_week, is_weekend, etc.)
+
+3. NETWORK ADDRESS ANALYSIS
+   - Source IP Address (Attribute 2):
+     * Unique source IPs count
+     * Most frequent source IPs
+     * IP address patterns and distributions
+     * Geographic distribution if extractable
+   - Destination IP Address (Attribute 3):
+     * Unique destination IPs count
+     * Most targeted destinations
+     * IP address patterns
+     * Internal vs external IP analysis
+
+4. PORT ANALYSIS
+   - Source Port (Attribute 4):
+     * Port range and distribution
+     * Most common source ports
+     * Well-known ports vs ephemeral ports
+     * Port-based attack patterns
+   - Destination Port (Attribute 5):
+     * Port range and distribution
+     * Most targeted ports
+     * Service identification (HTTP=80, HTTPS=443, SSH=22, etc.)
+     * Port-based attack type correlations
+
+5. PROTOCOL ANALYSIS (Attribute 6)
+   - Protocol distribution (TCP, UDP, ICMP, etc.)
+   - Protocol frequency counts
+   - Protocol vs Attack Type relationships
+   - Protocol-based patterns
+
+6. PACKET ANALYSIS
+   - Packet Length (Attribute 7):
+     * Statistical summary (mean, median, std, min, max)
+     * Distribution visualization (histogram, boxplot)
+     * Outlier detection
+     * Packet length by attack type
+     * Normal vs anomalous packet sizes
+   - Packet Type (Attribute 8):
+     * Unique packet types
+     * Distribution of packet types
+     * Packet type vs attack type relationships
+
+7. TRAFFIC ANALYSIS (Traffic Type - Attribute 9)
+   - Traffic type categories and distribution
+   - Traffic type patterns
+   - Relationship with attack types
+   - Normal vs malicious traffic patterns
+
+8. PAYLOAD DATA ANALYSIS (Attribute 10)
+   - Payload data characteristics (if text/structured)
+   - Payload length analysis
+   - Unique payload patterns
+   - Payload content analysis (if applicable)
+   - Encoding/format issues
+
+9. SECURITY INDICATORS
+   - Malware Indicators (Attribute 11):
+     * Presence/absence distribution
+     * Types of malware indicators
+     * Correlation with attack types
+     * Frequency analysis
+   - Anomaly Scores (Attribute 12):
+     * Score distribution and statistics
+     * Score ranges by attack type
+     * Threshold analysis
+     * Outlier detection in scores
+   - Alerts/Warnings (Attribute 13):
+     * Alert types and frequencies
+     * Alert severity distribution
+     * Alert patterns by attack type
+     * Alert correlation analysis
+
+10. ATTACK CHARACTERISTICS (TARGET VARIABLE ANALYSIS)
+    - Attack Type (Attribute 14) - TARGET VARIABLE:
+      * Class distribution (counts and percentages)
+      * Class imbalance assessment
+      * Most/least common attack types
+      * Visualization (bar charts, pie charts)
+    - Attack Signature (Attribute 15):
+      * Unique signatures count
+      * Signature patterns
+      * Signature-to-attack-type mapping
+      * Most frequent signatures
+
+11. RESPONSE ANALYSIS
+    - Action Taken (Attribute 16):
+      * Action types and distribution
+      * Action effectiveness by attack type
+      * Most common responses
+      * Action patterns
+    - Severity Level (Attribute 17):
+      * Severity distribution (Low, Medium, High, Critical)
+      * Severity vs Attack Type relationships
+      * Severity patterns over time
+      * Severity visualization
+
+12. USER & DEVICE INFORMATION
+    - User Information (Attribute 18):
+      * Unique users count
+      * User activity patterns
+      * User-based attack distributions
+      * User role analysis (if available)
+    - Device Information (Attribute 19):
+      * Device types and counts
+      * Device-based attack patterns
+      * Most vulnerable devices
+      * Device characteristics
+
+13. NETWORK INFRASTRUCTURE
+    - Network Segment (Attribute 20):
+      * Segment distribution
+      * Segment-based attack patterns
+      * Most affected segments
+      * Segment isolation analysis
+
+14. GEOGRAPHIC ANALYSIS (Geo-location Data - Attribute 21)
+    - Geographic distribution of attacks
+    - Source vs destination locations
+    - High-risk geographic regions
+    - Location-based patterns
+    - Country/region analysis (if extractable)
+
+15. PROXY & NETWORK SECURITY
+    - Proxy Information (Attribute 22):
+      * Proxy usage patterns
+      * Proxy presence distribution
+      * Proxy vs attack type relationships
+      * Anonymization patterns
+    - Firewall Logs (Attribute 23):
+      * Firewall action patterns
+      * Blocked vs allowed traffic
+      * Firewall effectiveness
+      * Log patterns
+
+16. INTRUSION DETECTION
+    - IDS/IPS Alerts (Attribute 24):
+      * Alert types and frequencies
+      * Alert severity distribution
+      * IDS/IPS effectiveness
+      * False positive analysis
+    - Log Source (Attribute 25):
+      * Log source types and distribution
+      * Source reliability assessment
+      * Source-based data quality
+
+17. FEATURE RELATIONSHIPS & CORRELATIONS
+    - Correlation matrix for numerical features
+    - Categorical feature cross-tabulations
+    - Feature interactions analysis
+    - Multicollinearity detection
+    - Feature importance preliminary assessment
+
+18. ATTACK TYPE PREDICTIVE ANALYSIS
+    - Attack Type vs all other attributes:
+      * Protocol distribution by attack type
+      * Port patterns by attack type
+      * Severity distribution by attack type
+      * Temporal patterns by attack type
+      * Geographic patterns by attack type
+    - Key discriminators identification
+    - Feature importance for classification
+
+19. DATA QUALITY ISSUES
+    - Missing value patterns
+    - Inconsistent data formats
+    - Outlier identification and analysis
+    - Data validation checks
+    - Encoding issues
+    - Data type mismatches
+
+20. SUMMARY & INSIGHTS
+    - Key findings summary
+    - Data quality assessment
+    - Feature engineering opportunities
+    - Potential challenges for modeling
+    - Recommendations for preprocessing
+
+Using the provided dataset, you are asked to train a model to predict the type of cyber-attack based
+on the input. You will apply the steps of a machine learning pipeline as seen in class to build and
+deploy a small web application that takes an input on an interface and returns the prediction for
+the type of cyber-attack. The details of the web application implementation (framework, style, etc.)
+are left to you.
+Each student in the group is expected to submit the following deliverables. Failure to do so is
+considered an incomplete submission and will result in a grade of 0:
+• A Jupyter Notebook or Python script that includes exploratory analysis of the data, feature
+engineering and selection, model training, comparison and evaluation.
+• The complete code of the web application containing the best chosen Machine Learning
+model as well as an interface that accepts standard inputs (this could be something as
+simple as a text box handling manual input values or a drop zone accepting CSV files
+containing rows of input) and returns predictions (in the format of your choosing, e.g., in a
+text box, table, downloadable CSV file, etc.). You can refer to Flask or Stremlit to get
+started with web application development in Python.
+• A 5-10 page report detailing your analysis and process structured in the following manner:
+o Introduction: Short description of the dataset and the problem at hand
+o Methodology: Section containing the steps of the pipeline, most notably:
+▪ Exploratory Data Analysis
+▪ Feature Engineering and Selection
+▪ Model Selection, Comparison and Evaluation
+o Results: Analysis of the model performances and justification of the best model
+choice as well as interpretation of the prediction results
+o Deployment: Short description of the web application
+o Conclusion: Concluding thoughts with insights of improving the project
+A link to a GitHub repository containing the project should also be included in
+the report.
+• A short video of the web application running with a sample input provided and a sample
+prediction returned on the web interface.
+• A GitHub repository containing the project (GitHub link to be provided in the report),
+including most notably a README file describing the project and a requirements.txt file
+to reproduce the project.
+You may use additional resources as you see fit (provided you can justify how they can serve your
+solution). You can even consult similar solutions from the Internet. However, this comes with a
+big responsibility: any submission that is over-plagiarized or does not reflect personal work
+will not be accepted.
+Project Evaluation:
+The project will be evaluated using the following rubric. It contains the required items for a
+complete submission as well as bonus elements. The grading system is over 5 and the final grade
+will be transformed to a grade over 100.
+● Jupyter Notebook (or Python script) containing entire machine learning pipeline [1 point]
+● Complete web application code [1 point]
+● Report (in PDF format) [1 point]
+● Web application short demo video [1 point]
+● GitHub repository [1 point]
+● BONUS: Best group model performance in class [1/2 point]
